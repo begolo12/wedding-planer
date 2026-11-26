@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { minta, pesanGalat } from "@/lib/api-client";
 import { toast } from "./toast";
 import { LABEL_PRIORITAS, LABEL_PENUGASAN, type Prioritas, type Penugasan } from "@/lib/konstanta";
@@ -46,6 +46,10 @@ export function TaskItem({
 }) {
   const [selesai, setSelesai] = useState(tugas.status === "selesai");
   const [sedangJalan, setSedangJalan] = useState(false);
+
+  useEffect(() => {
+    setSelesai(tugas.status === "selesai");
+  }, [tugas.status]);
 
   async function balik() {
     if (sedangJalan) return;

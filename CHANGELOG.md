@@ -27,6 +27,18 @@ Aturan singkat:
 | Tulis alasan kalau tidak jelas | Pembaca versi berikutnya tidak perlu menebak |
 | Tambah entri baru di atas | Yang terbaru selalu di paling atas |
 
+## [Belum dirilis]
+
+### Perbaiki
+
+- Dialog konfirmasi sekarang memakai `showModal()` dan menutup saat latar diklik; lembar bawah (`Lembar` dan menu Lainnya) mendukung tombol `Escape`, penguncian gulir, dan tombol tutup yang ramah papan ketik (`src/components/toast.tsx`, `src/components/nav.tsx`)
+- Kartu anggaran di Beranda menampilkan status "Lewat anggaran" saat sisa dana negatif, bukan "Sisa dana aman" dengan persen negatif; bilah progres di Beranda, Rencana, dan Hari-H kini dibatasi `0-100%` dan dilengkapi atribut `role="progressbar"` (`src/app/(app)/beranda/page.tsx`, `src/app/(app)/rencana/page.tsx`, `src/app/(app)/hari-h/page.tsx`)
+- Status centang `TaskItem` disinkronkan ulang saat prop `tugas.status` berubah dari induk (`src/components/task-item.tsx`)
+- Mengganti sisa istilah "susunan acara" menjadi "rundown" sesuai `AGENTS.md` dan memperbaiki keterangan tombol centang di Beranda (`src/app/(app)/hari-h/page.tsx`, `src/app/bagikan/[token]/page.tsx`, `src/app/(app)/beranda/page.tsx`)
+- Tautan pendek `/l/[token]` ikut dikecualikan dari cache service worker bersama `/bagikan/` (`public/sw.js`)
+- Menghapus aturan `prefers-reduced-motion` global `0.01ms` yang menghilangkan umpan balik state, menggantinya dengan penonaktifan animasi kerangka dan transform yang terarah (`src/app/globals.css`)
+- Memperbaiki skrip `scripts/audit-kelas.mjs` agar membaca `cetak.css` dan hanya memeriksa literal kelas statis (`scripts/audit-kelas.mjs`)
+
 ## [0.19.0] - 2026-10-19
 
 ### Yang berubah untuk kamu

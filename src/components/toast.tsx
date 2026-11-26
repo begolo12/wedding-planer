@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
 const NAMA_EVENT = "haribesar-toast";
@@ -73,13 +73,28 @@ export function DialogKonfirmasi({
   /** Isi dialog menghapus atau membatalkan yang tidak bisa dikembalikan. */
   bahaya?: boolean;
 }) {
+  const ref = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (buka) {
+      if (!el.open) el.showModal();
+    } else if (el.open) {
+      el.close();
+    }
+  }, [buka]);
+
   return (
     <dialog
+      ref={ref}
       className="dialog"
-      open={buka}
       onCancel={(e) => {
         e.preventDefault();
         onTutup();
+      }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onTutup();
       }}
     >
       <h2>{judul}</h2>
@@ -133,6 +148,21 @@ export function Lembar({
   children: ReactNode;
 }) {
   const siap = usePortalSiap();
+
+  useEffect(() => {
+    if (!buka) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") onTutup();
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [buka, onTutup]);
+
   if (!buka || !siap) return null;
   return createPortal(
     <div className="lembar-lapis" role="presentation" onClick={onTutup}>

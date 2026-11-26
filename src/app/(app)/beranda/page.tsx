@@ -103,10 +103,14 @@ export default function HalamanBeranda() {
   // Semua persentase di bawah dihitung dari nol, bukan dari angka contoh.
   // Pembagian dengan nol dijaga supaya kartu kosong menampilkan 0, bukan NaN.
   const persenTugas = jumlahTugas.total
-    ? Math.round((jumlahTugas.selesai / jumlahTugas.total) * 100)
+    ? Math.min(100, Math.max(0, Math.round((jumlahTugas.selesai / jumlahTugas.total) * 100)))
     : 0;
-  const persenAnggaran = uang.planned ? Math.round((uang.paid / uang.planned) * 100) : 0;
-  const persenHadir = tamu.orang ? Math.round((tamu.hadir / tamu.orang) * 100) : 0;
+  const persenAnggaran = uang.planned
+    ? Math.min(100, Math.max(0, Math.round((uang.paid / uang.planned) * 100)))
+    : 0;
+  const persenHadir = tamu.orang
+    ? Math.min(100, Math.max(0, Math.round((tamu.hadir / tamu.orang) * 100)))
+    : 0;
   const tugasSisa = jumlahTugas.total - jumlahTugas.selesai;
   const mingguLagi = hariKe !== null && hariKe > 0 ? Math.floor(hariKe / 7) : null;
 
@@ -341,7 +345,14 @@ export default function HalamanBeranda() {
                     {jumlahTugas.selesai} dari {jumlahTugas.total} selesai
                   </span>
                 </div>
-                <div className="beranda-bar">
+                <div
+                  className="beranda-bar"
+                  role="progressbar"
+                  aria-label="Kemajuan daftar tugas"
+                  aria-valuenow={persenTugas}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                >
                   <span
                     className="beranda-bar-isi beranda-bar-utama"
                     style={{ width: `${persenTugas}%` }}
@@ -419,7 +430,14 @@ export default function HalamanBeranda() {
                     Dari target <Rupiah nilai={uang.planned} /> ({persenAnggaran}%)
                   </span>
                 </div>
-                <div className="beranda-bar">
+                <div
+                  className="beranda-bar"
+                  role="progressbar"
+                  aria-label="Anggaran terbayar"
+                  aria-valuenow={persenAnggaran}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                >
                   <span
                     className="beranda-bar-isi beranda-bar-kedua"
                     style={{ width: `${persenAnggaran}%` }}
@@ -427,10 +445,21 @@ export default function HalamanBeranda() {
                 </div>
               </div>
               <div className="beranda-kartu-kaki">
-                <span>Sisa dana aman</span>
-                <span className="beranda-kartu-tebal">
-                  <Rupiah nilai={uang.remaining} /> ({100 - persenAnggaran}%)
-                </span>
+                {uang.remaining < 0 ? (
+                  <>
+                    <span className="pesan-galat">Lewat anggaran</span>
+                    <span className="beranda-kartu-tebal pesan-galat">
+                      <Rupiah nilai={Math.abs(uang.remaining)} />
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <span>Sisa dana aman</span>
+                    <span className="beranda-kartu-tebal">
+                      <Rupiah nilai={uang.remaining} /> ({Math.max(0, 100 - persenAnggaran)}%)
+                    </span>
+                  </>
+                )}
               </div>
             </section>
           </div>
@@ -467,12 +496,8 @@ export default function HalamanBeranda() {
 
             <div className="beranda-tugas-kaki">
               <span className="beranda-tugas-petunjuk">
-                Tekan lingkaran untuk menandai tugas selesai
+                Tekan kotak centang untuk menandai tugas selesai
               </span>
-              <Link className="beranda-kartu-tautan" href="/rencana">
-                Lihat semua tugas
-                <IkonPanah size={16} />
-              </Link>
             </div>
           </section>
         </div>

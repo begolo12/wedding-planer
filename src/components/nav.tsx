@@ -89,11 +89,20 @@ export function NavBawah() {
     setLainnyaTerbuka(false);
   }, [pathname]);
 
-  // Selama lembar terbuka, isi halaman tidak bisa digulir.
+  // Selama lembar terbuka, isi halaman tidak bisa digulir dan Escape menutupnya.
   useEffect(() => {
-    document.body.style.overflow = lainnyaTerbuka ? "hidden" : "";
+    if (!lainnyaTerbuka) {
+      document.body.style.overflow = "";
+      return;
+    }
+    document.body.style.overflow = "hidden";
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setLainnyaTerbuka(false);
+    }
+    window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [lainnyaTerbuka]);
 
@@ -145,6 +154,17 @@ export function NavBawah() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="lembar-pegangan" aria-hidden="true" />
+            <div className="lembar-kepala">
+              <h2>Menu lainnya</h2>
+              <button
+                type="button"
+                className="ikon-tombol"
+                onClick={() => setLainnyaTerbuka(false)}
+                aria-label="Tutup menu lainnya"
+              >
+                <span aria-hidden="true">{"\u00D7"}</span>
+              </button>
+            </div>
             <ThemeToggleBaris />
             <Link href="/laporan" className="lembar-tautan">
               <span className="nav-ikon" aria-hidden="true">
@@ -189,7 +209,7 @@ export function NavSisi({ namaPasangan }: { namaPasangan: string }) {
       {/* Satu kepala untuk layar lebar: merek, tema, dan Akun semua di sini.
           Header atas dihapus supaya identitas tidak tertulis dua kali. */}
       <div className="nav-kepala">
-        <Link className="nav-merek" href="/beranda" aria-label="Beranda Rapi Nikah">
+        <Link className="nav-merek" href="/beranda" aria-label={`Beranda ${NAMA_MEREK}`}>
           <span className="nav-merek-lambang">
             <Merek ukuran={32} />
           </span>
@@ -222,6 +242,7 @@ export function NavSisi({ namaPasangan }: { namaPasangan: string }) {
         <Link
           href="/akun"
           className="nav-tautan nav-akun-tautan"
+          aria-current={aktif(pathname, "/akun") ? "page" : undefined}
           data-aktif={aktif(pathname, "/akun") ? "ya" : undefined}
         >
           Akun

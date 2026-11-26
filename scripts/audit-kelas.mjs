@@ -5,7 +5,10 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const AKAR = "src";
-const css = readFileSync(join(AKAR, "app", "globals.css"), "utf8");
+const css =
+  readFileSync(join(AKAR, "app", "globals.css"), "utf8") +
+  "\n" +
+  readFileSync(join(AKAR, "app", "cetak.css"), "utf8");
 
 function semuaBerkas(dir) {
   const keluar = [];
@@ -26,8 +29,9 @@ const tokenPakai = new Map();
 for (const berkas of semuaBerkas(AKAR)) {
   const isi = readFileSync(berkas, "utf8");
 
-  for (const m of isi.matchAll(/className=\{?["`]([^"`]+)["`]/g)) {
-    for (const k of m[1].split(/\s+/)) {
+  for (const m of isi.matchAll(/className=(?:"([^"]+)"|\{`([^`$]+)`\})/g)) {
+    const teks = m[1] ?? m[2] ?? "";
+    for (const k of teks.split(/\s+/)) {
       if (!k || k.includes("{") || k.includes("}")) continue;
       if (!kelasPakai.has(k)) kelasPakai.set(k, berkas);
     }

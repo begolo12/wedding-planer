@@ -311,7 +311,7 @@ export default function HalamanBagikanPublik({
 
         {/* Rundown Jadwal Acara */}
         <section className="kartu tumpuk-sedang">
-          <h2>Susunan Acara Hari-H (Rundown)</h2>
+          <h2>Rundown Hari-H</h2>
 
           {rep.rundown.item.length > 0 ? (
             <div className="bagikan-acara">

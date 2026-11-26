@@ -460,7 +460,7 @@ export default function HalamanTugas() {
         {bisaUbah ? (
           <button
             type="button"
-            className="tombol tombol-sekunder rencana-template-pil"
+            className="tombol tombol-sekunder"
             onClick={() => setLembarTemplate(true)}
           >
             Muat template
@@ -704,8 +704,18 @@ export default function HalamanTugas() {
               </>
             )}
           </p>
-          <div className="rencana-bar">
-            <div className="rencana-bar-isi" style={{ width: `${persenProgres}%` }} />
+          <div
+            className="rencana-bar"
+            role="progressbar"
+            aria-label="Kemajuan daftar tugas"
+            aria-valuenow={Math.min(100, Math.max(0, persenProgres))}
+            aria-valuemin={0}
+            aria-valuemax={100}
+          >
+            <div
+              className="rencana-bar-isi"
+              style={{ width: `${Math.min(100, Math.max(0, persenProgres))}%` }}
+            />
           </div>
           <p className="kartu-progres-ket">
             {teksMundur ? `Hari besar ${teksMundur}. ` : ""}

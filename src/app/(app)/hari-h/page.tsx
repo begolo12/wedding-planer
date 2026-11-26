@@ -328,7 +328,7 @@ export default function HalamanHariH() {
       return;
     }
     const barisTeks = [
-      "*SUSUNAN ACARA / RUNDOWN HARI-H*",
+      "*RUNDOWN HARI-H*",
       plan?.partnerName ? `Pernikahan: Bersama ${plan.partnerName}` : "",
       "",
       ...items.map(
@@ -390,7 +390,7 @@ export default function HalamanHariH() {
               <span className="hari-h-ringkas-lencana">
                 {plan.weddingDate ? hitungMundur(plan.weddingDate) : "Tanggal belum diatur"}
               </span>
-              <h2 className="hari-h-ringkas-judul">Susunan Acara Hari-H</h2>
+              <h2 className="hari-h-ringkas-judul">Rundown Hari-H</h2>
               <p className="hari-h-ringkas-ket">
                 {items.length === 0
                   ? "Belum ada acara tersusun. Pasang template atau susun satu per satu."
@@ -405,8 +405,18 @@ export default function HalamanHariH() {
             </span>
           </div>
         </div>
-        <div className="hari-h-bar">
-          <div className="hari-h-bar-isi" style={{ width: `${persenPokok}%` }} />
+        <div
+          className="hari-h-bar"
+          role="progressbar"
+          aria-label="Kelengkapan rundown hari-H"
+          aria-valuenow={Math.min(100, Math.max(0, persenPokok))}
+          aria-valuemin={0}
+          aria-valuemax={100}
+        >
+          <div
+            className="hari-h-bar-isi"
+            style={{ width: `${Math.min(100, Math.max(0, persenPokok))}%` }}
+          />
         </div>
       </section>
 
@@ -461,7 +471,7 @@ export default function HalamanHariH() {
               (satu keadaan kosong dan gagal per layar, masing-masing dengan satu jalan keluar). */}
           <div className="panel-daftar" aria-label="Daftar acara rundown">
             <div className="panel-daftar-kepala">
-              <h2 className="label-bagian">Susunan Acara</h2>
+              <h2 className="label-bagian">Rundown</h2>
               <nav className="hari-h-lompat tanpa-cetak" aria-label="Lompat ke acara">
                 <span className="hari-h-lompat-label">Lompat ke jam</span>
                 <div className="hari-h-lompat-pil-daftar">

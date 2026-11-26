@@ -62,7 +62,7 @@ self.addEventListener("fetch", (e) => {
   // Tautan baca-saja tidak pernah di-cache. Satu alamat bisa dibuka kapan
   // saja, dan isinya bisa dicabut. Menyimpannya berarti orang yang sudah
   // dicabut aksesnya masih bisa membukanya.
-  if (url.pathname.startsWith("/bagikan/")) return;
+  if (url.pathname.startsWith("/bagikan/") || url.pathname.startsWith("/l/")) return;
 
   if (url.pathname.startsWith("/api/")) {
     e.respondWith(tanganiApi(request));
